@@ -13,28 +13,22 @@ export default function SettingsHeader(props: Props) {
     <div className="border-b border-border bg-background">
       <nav className="flex items-center justify-between p-4 h-16 min-h-16">
         <div className="flex items-center">
-          <h1 className="text-2xl font-bold text-foreground">Settings</h1>
+          <h1 className="text-2xl font-bold text-foreground">تذكرة</h1>
         </div>
         {showSave && (
           <div className="flex items-center">
             <Button variant="outline" onClick={handleSave}>
-              Save
+              حفظ
             </Button>
           </div>
         )}
       </nav>
       <div className="px-4 pb-4">
-        <TabsList
-          className={`grid w-full ${
-            processEnv.SNAP === undefined ? "grid-cols-4" : "grid-cols-3"
-          }`}
-        >
-          <TabsTrigger value="break-settings">General</TabsTrigger>
-          <TabsTrigger value="working-hours">Working Hours</TabsTrigger>
-          <TabsTrigger value="customization">Customization</TabsTrigger>
-          {processEnv.SNAP === undefined && (
-            <TabsTrigger value="system">System</TabsTrigger>
-          )}
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="general">عام</TabsTrigger>
+          <TabsTrigger value="look">الشكل</TabsTrigger>
+          <TabsTrigger value="texts">النصوص</TabsTrigger>
+          <TabsTrigger value="hours">المواعيد</TabsTrigger>
         </TabsList>
       </div>
     </div>

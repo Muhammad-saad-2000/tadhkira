@@ -1,86 +1,52 @@
-# BreakTimer App - https://breaktimer.app
+# تذكرة (Tadhkira)
 
-![](https://img.shields.io/github/downloads/tom-james-watson/breaktimer-app/total?logo=github&style=social)
+A small macOS menu bar app that shows a random reminder every few minutes: a verse of the Quran, a hadith or a dua, on a small card over the desktop. The card goes away by itself, or when you click it.
 
-🔨 **Looking for contributors** 🔨 If you feel like getting involved, please get in contact!
+This is a modified version of [BreakTimer](https://github.com/tom-james-watson/breaktimer-app) by Tom Watson. All credit for the original app goes to its authors.
 
-BreakTimer is a desktop application for managing and enforcing periodic breaks. BreakTimer is available for Windows, macOS, and Linux.
+## What it does
 
-BreakTimer allows you to customize:
+- Shows a card every 20 minutes by default. You choose the interval and how long the card stays.
+- Picks the text at random, and repeats nothing until every text was shown.
+- Cream or green card with black text, or any colours you choose.
+- Can be limited to chosen days and hours, and paused from the menu bar.
+- Never updates itself and needs no internet connection.
 
-- How long your breaks are and how often do you wish to have them
-- Whether to be reminded with a simple notification or a fullscreen break window
-- Working hours so you are only reminded when you want to be
-- The content of messages shown during breaks.
-- Whether to intelligently restart your break countdown when it detects that you have not been using the computer
+## The texts
 
-We do not offer support for enterprise environments or commercial deployment. This software is provided ‘as is’ without any warranties or guarantees of support.
+All texts are in one file, [`resources/texts/texts.json`](resources/texts/texts.json). Each has three fields:
 
-## Installation
+- `text`: the text. `\n` starts a new line.
+- `source`: the surah and ayah, or the hadith book and number.
+- `type`: `quran`, `hadith` or `dua`.
 
-- **Windows** - [BreakTimer.exe](https://github.com/tom-james-watson/breaktimer-app/releases/latest/download/BreakTimer.exe) (Unsigned - you will receive a warning on install, press more info -> run anyway. Will not auto-update)
-- **macOS** - [BreakTimer.dmg](https://github.com/tom-james-watson/breaktimer-app/releases/latest/download/BreakTimer.dmg)
-- **Linux**:
-  - Auto-updating **[preferred]**:
-    - [BreakTimer Snap](https://snapcraft.io/breaktimer) - **also available in the Ubuntu App Store**.
-    - [BreakTimer.AppImage](https://github.com/tom-james-watson/breaktimer-app/releases/latest/download/BreakTimer.AppImage)
-  - Non auto-updating
-    - [BreakTimer.deb](https://github.com/tom-james-watson/breaktimer-app/releases/latest/download/BreakTimer.deb)
-    - [BreakTimer.rpm](https://github.com/tom-james-watson/breaktimer-app/releases/latest/download/BreakTimer.rpm) (untested)
-    - [BreakTimer.tar.gz](https://github.com/tom-james-watson/breaktimer-app/releases/latest/download/BreakTimer.tar.gz)
+In the app, Settings → النصوص → "افتح ملف النصوص للتعديل" makes your own copy of this file and opens it. Changes appear on the next card, with no rebuild. If the file has a mistake, the app uses the built-in texts and says so in the same place.
 
-## FAQ
+Quran text: [Tanzil Project](https://tanzil.net), Tanzil Quran Text (Simple, Version 1.1), Copyright (C) 2007-2026 Tanzil Project, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The words are verbatim; some cards show part of an ayah. Do not change them.
 
-### Can I donate to BreakTimer?
+Hadith text: [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data) and [hadith-api](https://github.com/fawazahmed0/hadith-api).
 
-Some of you have asked about being able to make a donation towards BreakTimer. That's incredibly generous, but I honestly have no need for monetary donations.
+## Build
 
-If you’d like to show your appreciation, consider donating to a charity of your choice instead. That way, the money goes where it’s really needed 🫶. If you do, I’d love to hear about it—feel free to email me at contact@breaktimer.app and let me know where you donated.
-
-### Why can't I see the app in the tray?
-
-Some operating systems, such as Linux distributions running plain Gnome (e.g. Fedora) or Pantheon (e.g. Elementary OS), don't support system tray icons. In this case, simply re-run the app to open the settings window. You will lose access to certain functionality only available in the tray menu, but at least this workaround lets you use the app.
-
-### Is there a way to control the app via the command line?
-
-On Linux, if you run the app via the command line there is some basic support for command line arguments:
-
-Disable breaks:
+Needs Node 22.13 or later, and Xcode for the icon.
 
 ```bash
-breaktimer disable
+npm ci
+npm run package
 ```
 
-Enable breaks:
+The app is written to `release/mac-arm64/Tadhkira.app`. It is signed only for the Mac that built it. Only macOS on Apple silicon was tested.
 
-```bash
-breaktimer enable
-```
+## Changes from BreakTimer
 
-### How can I pass you my log files to help you debug an issue?
+Changed in December 2026 by Mohammed Saad, starting from BreakTimer 2.1.0 (commit `2d67243`):
 
-You can find the log file for BreakTimer here:
+- The break window became a reminder card, with a text collection and a random pick.
+- Removed snooze, skip, backdrop, sounds, plain notifications, idle detection and automatic updates.
+- Arabic, right-to-left interface; new fonts, colours, name, app id and icon.
 
-Linux: `/home/<USERNAME>/.config/BreakTimer/logs/main.log`
+## Licence
 
-macOS: `/Users/<USERNAME>/Library/Logs/BreakTimer/main.log`
+GPL-3.0-or-later, the same as BreakTimer. See [LICENSE.md](LICENSE.md). There is no warranty.
 
-Windows: `C:\Users\<USERNAME>\AppData\Roaming\BreakTimer\logs/main.log`
-
-You can either upload this to a cloud service such as Dropbox or Google Drive and enable public sharing, or you can email the file as an attachment to contact@breaktimer.app. The log files do not contain any personally identifying information.
-
-Please try and include a timestamp for roughly when you have seen the issue so that I can find the relevant place in the log file.
-
-### How can I hard reset the app's data
-
-In case a bug has left the UI in an unrecoverable state, you can reset the app data by exiting the app, deleting the below folder, and starting the app again.
-
-Linux: `/home/<USERNAME>/.config/BreakTimer`
-
-macOS: `/Users/<USERNAME>/Library/Application Support/BreakTimer`
-
-Windows: `C:\Users\<USERNAME>\AppData\Roaming\BreakTimer`
-
-## Development
-
-See [./DEVELOPMENT.md](DEVELOPMENT.md).
+Fonts, both under the SIL Open Font License (texts in `app/renderer/public/fonts`): [Rakkas](https://fonts.google.com/specimen/Rakkas) by Zeynep Akay, and IBM Plex Sans Arabic by IBM.

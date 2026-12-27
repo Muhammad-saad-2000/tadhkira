@@ -1,97 +1,100 @@
 import type { PowerMonitor } from "electron";
 import moment from "moment";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  defaultSettings,
-  NotificationType,
-  Settings,
-} from "../../types/settings";
+import { defaultSettings, Settings } from "../../types/settings";
 
 const harness = vi.hoisted(() => ({
-  buildTray: vi.fn(),
   createBreakWindows: vi.fn(),
   getSystemIdleState: vi.fn<PowerMonitor["getSystemIdleState"]>(() => "active"),
-  powerMonitor: {} as Pick<PowerMonitor, "getSystemIdleState">,
   settings: {} as Settings,
 }));
 
 vi.mock("electron", () => ({}));
-vi.mock("electron-log", () => ({ default: { info: vi.fn() } }));
-vi.mock("./ipc", () => ({ sendIpc: vi.fn() }));
-vi.mock("./notifications", () => ({ showNotification: vi.fn() }));
+vi.mock("electron-log", () => ({ default: { info: vi.fn(), error: vi.fn() } }));
 vi.mock("./store", () => ({ getSettings: () => harness.settings }));
-vi.mock("./tray", () => ({ buildTray: harness.buildTray }));
+vi.mock("./tray", () => ({ buildTray: vi.fn() }));
 vi.mock("./windows", () => ({
   createBreakWindows: harness.createBreakWindows,
 }));
 
-describe("manual breaks", () => {
-  beforeEach(() => {
-    vi.resetModules();
-    vi.clearAllMocks();
-    harness.settings = {
-      ...defaultSettings,
-      notificationType: NotificationType.Popup,
-    };
-  });
-
-  it("starts immediately without waiting for the automatic scheduler", async () => {
-    const breaks = await import("./breaks.js");
-
-    breaks.startBreakNow();
-
-    expect(harness.createBreakWindows).toHaveBeenCalledOnce();
-    expect(breaks.isHavingBreak()).toBe(true);
-    expect(breaks.wasStartedFromTray()).toBe(true);
-    expect(
-      Math.abs(breaks.getBreakTime()?.diff(moment()) ?? Infinity),
-    ).toBeLessThan(1000);
-  });
-});
-
-describe("system suspension", () => {
+describe("card timer", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-08-24T09:00:00Z"));
+    vi.setSystemTime(new Date("2026-12-27T09:00:00"));
     vi.resetModules();
     vi.clearAllMocks();
     harness.getSystemIdleState.mockReturnValue("active");
-    harness.powerMonitor = {
-      getSystemIdleState: harness.getSystemIdleState,
-    };
-    harness.settings = {
-      ...defaultSettings,
-      breakFrequencySeconds: 60,
-      idleResetLengthSeconds: 5,
-      workingHoursEnabled: false,
-    };
+    harness.settings = { ...defaultSettings, breakFrequencySeconds: 60 };
   });
 
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it("does not count a long suspension as active time", async () => {
+  async function start() {
     const breaks = await import("./breaks.js");
-    breaks.initBreaks(harness.powerMonitor);
-    vi.advanceTimersByTime(1000);
+    breaks.initBreaks({ getSystemIdleState: harness.getSystemIdleState });
+    return breaks;
+  }
 
-    vi.setSystemTime(new Date("2026-08-24T09:02:00Z"));
-    vi.advanceTimersByTime(1000);
-
-    expect(breaks.getTimeSinceLastCompletedBreak()).toBe(0);
-    expect(breaks.getBreakTime()?.diff(moment(), "seconds")).toBe(60);
+  it("defaults to every 20 minutes", () => {
+    expect(defaultSettings.breakFrequencySeconds).toBe(20 * 60);
   });
 
-  it("detects suspension even if the machine was already locked", async () => {
+  it("shows a card every interval, counted from when the card appears", async () => {
+    const breaks = await start();
+    vi.advanceTimersByTime(61_000);
+    expect(harness.createBreakWindows).toHaveBeenCalledTimes(1);
+    expect(breaks.getBreakTime()?.diff(moment(), "seconds")).toBe(60);
+
+    vi.advanceTimersByTime(15_000);
+    breaks.endPopupBreak();
+    vi.advanceTimersByTime(46_000);
+    expect(harness.createBreakWindows).toHaveBeenCalledTimes(2);
+  });
+
+  it("never opens a second card over an open one", async () => {
+    const breaks = await start();
+    vi.advanceTimersByTime(300_000);
+    breaks.startBreakNow();
+    expect(harness.createBreakWindows).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps working when showing a card fails", async () => {
+    const breaks = await start();
+    harness.createBreakWindows.mockImplementationOnce(() => {
+      throw new Error("test");
+    });
+    vi.advanceTimersByTime(61_000);
+    expect(breaks.isHavingBreak()).toBe(false);
+    vi.advanceTimersByTime(61_000);
+    expect(harness.createBreakWindows).toHaveBeenCalledTimes(2);
+  });
+
+  it("waits while the screen is locked and shows the card after unlock", async () => {
     harness.getSystemIdleState.mockReturnValue("locked");
-    const breaks = await import("./breaks.js");
-    breaks.initBreaks(harness.powerMonitor);
+    await start();
+    vi.advanceTimersByTime(300_000);
+    expect(harness.createBreakWindows).not.toHaveBeenCalled();
+    harness.getSystemIdleState.mockReturnValue("active");
     vi.advanceTimersByTime(1000);
+    expect(harness.createBreakWindows).toHaveBeenCalledTimes(1);
+  });
 
-    vi.setSystemTime(new Date("2026-08-24T09:02:00Z"));
-    vi.advanceTimersByTime(1000);
-
-    expect(breaks.getTimeSinceLastCompletedBreak()).toBe(0);
+  it("shows nothing when paused or outside the chosen hours", async () => {
+    harness.settings.breaksEnabled = false;
+    await start();
+    vi.advanceTimersByTime(300_000);
+    harness.settings.breaksEnabled = true;
+    harness.settings.workingHoursEnabled = true;
+    harness.settings.workingHoursSunday = {
+      enabled: true,
+      ranges: [{ fromMinutes: 10 * 60, toMinutes: 11 * 60 }],
+    };
+    vi.advanceTimersByTime(300_000);
+    expect(harness.createBreakWindows).not.toHaveBeenCalled();
+    vi.setSystemTime(new Date("2026-12-27T10:00:00"));
+    vi.advanceTimersByTime(62_000);
+    expect(harness.createBreakWindows).toHaveBeenCalledTimes(1);
   });
 });

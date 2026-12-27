@@ -208,6 +208,7 @@ export default function TimeInput({
 
   return (
     <div
+      dir="ltr"
       className={cn(
         "inline-block border border-input bg-transparent dark:bg-input/30 rounded-md px-3 py-2 text-sm shadow-xs focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]",
         disabled && "opacity-50 cursor-not-allowed",
@@ -228,7 +229,6 @@ export default function TimeInput({
         maxLength={2}
         className="w-6 text-center bg-transparent border-none outline-none focus:ring-0 p-0"
       />
-      <span className="text-muted-foreground text-xs self-end">h</span>
 
       <span className="text-muted-foreground mx-1">:</span>
 
@@ -246,7 +246,6 @@ export default function TimeInput({
         maxLength={2}
         className="w-6 text-center bg-transparent border-none outline-none focus:ring-0 p-0"
       />
-      <span className="text-muted-foreground text-xs self-end">m</span>
 
       {precision === "seconds" && (
         <>

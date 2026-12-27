@@ -1,35 +1,16 @@
 declare const ipcRenderer: {
-  invokeBreakPostpone: (action: string) => Promise<void>;
-  invokeGetAllowPostpone: () => Promise<boolean>;
-  invokeGetBreakLength: () => Promise<number>;
-  invokeGetSettings: () => Promise<unknown>;
-  invokeEndSound: (type: string, volume?: number) => Promise<unknown>;
-  invokeStartSound: (type: string, volume?: number) => Promise<unknown>;
-  invokeSetSettings: (settings: unknown) => Promise<void>;
-  invokeGetTimeSinceLastBreak: () => Promise<number | null>;
-  invokeCompleteBreakTracking: (breakDurationMs: number) => Promise<void>;
-  invokeWasStartedFromTray: () => Promise<boolean>;
+  invokeGetSettings: () => Promise<import("./types/settings").Settings>;
+  invokeSetSettings: (
+    settings: import("./types/settings").Settings,
+  ) => Promise<void>;
+  invokeGetTexts: () => Promise<import("./types/texts").TextsInfo>;
+  invokeEditTexts: () => Promise<void>;
+  invokeGetCard: () => Promise<import("./types/texts").Reminder | null>;
+  invokeCardReady: (width: number, height: number) => Promise<void>;
+  invokeCloseCard: () => Promise<void>;
+  invokeShowCardNow: () => Promise<void>;
   invokeGetAppInitialized: () => Promise<boolean>;
   invokeSetAppInitialized: () => Promise<void>;
-  invokeBreakStart: () => Promise<void>;
-  invokeBreakEnd: () => Promise<void>;
-  onPlayEndSound: (
-    cb: (type: string, volume?: number) => void,
-  ) => Promise<void>;
-  onPlayStartSound: (
-    cb: (type: string, volume?: number) => void,
-  ) => Promise<void>;
-  onBreakStart: (cb: (breakEndTime: number) => void) => void;
-  onBreakEnd: (cb: () => void) => void;
-};
-
-declare const processEnv: {
-  [key: string]: string;
 };
 
 declare const processPlatform: string;
-
-declare module "*.scss" {
-  const content: { [className: string]: string };
-  export = content;
-}

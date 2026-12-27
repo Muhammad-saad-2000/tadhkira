@@ -1,8 +1,8 @@
 {
-  "name": "breaktimer",
-  "version": "2.1.0",
-  "productName": "BreakTimer",
-  "description": "Manage periodic breaks",
+  "name": "tadhkira",
+  "version": "1.0.0",
+  "productName": "Tadhkira",
+  "description": "Shows a random Quran verse, hadith or dua every few minutes. A fork of BreakTimer.",
   "scripts": {
     "build": "concurrently \"npm run build-main\" \"npm run build-renderer\"",
     "build-main": "webpack --config webpack.main.config.js",
@@ -14,15 +14,11 @@
     "typecheck": "tsc --noEmit && tsc --noEmit --project tsconfig.node.json",
     "format": "prettier --write .",
     "format-check": "prettier --check .",
-    "package": "npm run build && electron-builder build --publish never --config.mac.identity=null --config.mac.target.target=dmg --config.mac.target.arch=arm64",
+    "package": "npm run build && electron-builder build --mac dir --arm64 --publish never",
     "package-all": "npm run build && electron-builder build -mwl",
-    "package-ci": "npm run postinstall && npm run build && electron-builder --publish always",
     "package-linux": "npm run build && electron-builder build --linux",
     "package-mac": "npm run build && electron-builder build --mac",
     "package-win": "npm run build && electron-builder build --win --x64",
-    "publish-linux": "npm run postinstall && npm run build && electron-builder build --linux --publish always",
-    "publish-mac": "npm run postinstall && npm run build && electron-builder build --mac --publish always",
-    "publish-win": "npm run postinstall && npm run build && electron-builder build --win --x64 --publish always",
     "postinstall": "electron-builder install-app-deps",
     "start": "cross-env NODE_ENV=production electron ./app/main/dist/main.prod.js",
     "start-main-dev": "cross-env HOT=1 NODE_ENV=development electron app/main/index.dev.js",
@@ -31,55 +27,46 @@
   "license": "GPL-3.0-or-later",
   "main": "./app/main/dist/main.prod.js",
   "build": {
-    "productName": "BreakTimer",
-    "copyright": "Copyright © 2019 Thomas James Watson",
-    "appId": "com.tomjwatson.breaktimer",
+    "productName": "Tadhkira",
+    "copyright": "Copyright © 2019 Thomas James Watson. Tadhkira changes © 2026 Mohammed Saad. GPL-3.0-or-later.",
+    "appId": "com.muhammadsaad2000.tadhkira",
     "files": [
       "!node_modules",
       "dist/renderer/",
-      "app/renderer/sounds/",
       "app/renderer/preload.js",
       "resources/icon.png",
       "resources/tray/icon.png",
       "resources/tray/tray-iconTemplate.png",
       "resources/tray/tray-iconTemplate@2x.png",
       "resources/tray/tray-iconTemplate@3x.png",
-      "app/main/views/production.html",
       "app/main/dist/",
       "package.json"
-    ],
-    "extraFiles": [
-      {
-        "from": "app/main",
-        "to": "resources",
-        "filter": [
-          "*.png"
-        ]
-      }
     ],
     "extraResources": [
       {
         "from": "resources/tray",
         "to": "tray"
+      },
+      {
+        "from": "resources/texts",
+        "to": "texts"
       }
     ],
     "asar": true,
     "artifactName": "${productName}.${ext}",
-    "afterPack": "./scripts/afterPack.js",
     "toolsets": {
       "appimage": "1.0.3"
     },
     "mac": {
-      "icon": "resources/icon.icns",
+      "icon": "resources/src/icon.icon",
       "entitlements": "./internals/build/entitlements.mac.plist",
       "entitlementsInherit": "./internals/build/entitlements.mac.plist",
       "extendInfo": {
-        "LSUIElement": 1,
-        "CFBundleIconName": "AppIcon"
+        "LSUIElement": 1
       },
       "gatekeeperAssess": false,
-      "hardenedRuntime": true,
-      "notarize": true,
+      "hardenedRuntime": false,
+      "notarize": false,
       "target": [
         {
           "target": "dmg",
@@ -93,7 +80,8 @@
             "universal"
           ]
         }
-      ]
+      ],
+      "identity": "-"
     },
     "dmg": {
       "contents": [
@@ -123,40 +111,30 @@
         "rpm",
         "tar.gz"
       ],
-      "executableName": "breaktimer",
+      "executableName": "tadhkira",
       "category": "Utility"
-    },
-    "snap": {
-      "allowNativeWayland": true,
-      "autoStart": true
     },
     "directories": {
       "buildResources": "resources",
       "output": "release"
     },
-    "publish": {
-      "provider": "github",
-      "owner": "tom-james-watson",
-      "repo": "breaktimer-app",
-      "private": false
-    }
+    "publish": null
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/tom-james-watson/breaktimer-app.git"
+    "url": "git+https://github.com/Muhammad-saad-2000/tadhkira.git"
   },
   "bugs": {
-    "url": "https://github.com/tom-james-watson/breaktimer-app/issues"
+    "url": "https://github.com/Muhammad-saad-2000/tadhkira/issues"
   },
   "author": "Tom Watson <tom@tomjwatson.com>",
-  "homepage": "https://github.com/tom-james-watson/breaktimer-app",
+  "homepage": "https://github.com/Muhammad-saad-2000/tadhkira",
   "engines": {
     "node": ">=22.13.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@types/auto-launch": "^5.0.2",
-    "@types/howler": "^2.2.4",
     "@types/node": "^22.20.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
@@ -173,7 +151,6 @@
     "electron-debug": "^4.1.0",
     "electron-devtools-installer": "^4.0.0",
     "electron-log": "^5.4.4",
-    "electron-updater": "^6.8.9",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
@@ -194,10 +171,8 @@
     "@radix-ui/react-dialog": "^1.1.14",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-popover": "^1.1.14",
-    "@radix-ui/react-progress": "^1.1.7",
     "@radix-ui/react-select": "^2.2.5",
     "@radix-ui/react-separator": "^1.1.7",
-    "@radix-ui/react-slider": "^1.3.5",
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-switch": "^1.2.5",
     "@radix-ui/react-tabs": "^1.1.12",
@@ -208,7 +183,6 @@
     "clsx": "^2.1.1",
     "electron-store": "^11.0.2",
     "framer-motion": "^12.23.6",
-    "howler": "^2.2.4",
     "lucide-react": "^0.525.0",
     "moment": "^2.29.4",
     "next-themes": "^0.4.6",
@@ -219,5 +193,8 @@
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.3.3",
     "tailwindcss-animate": "^1.0.7"
-  }
+  },
+  "contributors": [
+    "Mohammed Saad (Tadhkira changes, 2026)"
+  ]
 }

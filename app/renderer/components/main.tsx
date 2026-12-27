@@ -1,18 +1,21 @@
 import { Toaster } from "@/components/ui/sonner";
 import Break from "./break";
 import Settings from "./settings";
-import Sounds from "./sounds";
 
 export default function Main() {
   const params = new URLSearchParams(location.search);
   const page = params.get("page");
 
+  // The card window is transparent, so it gets nothing but the card.
+  if (page === "break") {
+    document.body.style.backgroundColor = "transparent";
+    return <Break />;
+  }
+
   return (
     <>
-      {page === "settings" && <Settings />}
-      {page === "sounds" && <Sounds />}
-      {page === "break" && <Break />}
-      <Toaster />
+      <Settings />
+      <Toaster dir="rtl" />
     </>
   );
 }

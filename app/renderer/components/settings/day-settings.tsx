@@ -49,7 +49,7 @@ export default function DaySettings({
   return (
     <FormGroup>
       <div className="flex gap-8">
-        <div className="w-30 h-10 flex items-center space-x-2">
+        <div className="w-30 h-10 flex items-center gap-2">
           <Switch
             checked={workingHours.enabled}
             onCheckedChange={(checked) =>

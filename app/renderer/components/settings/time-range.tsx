@@ -81,7 +81,7 @@ export default function TimeRange({
         }}
         disabled={disabled}
       />
-      <span className="text-muted-foreground">to</span>
+      <span className="text-muted-foreground">إلى</span>
       <TimeInput
         precision="minutes"
         value={minutesToSeconds(range.toMinutes)}
@@ -109,7 +109,7 @@ export default function TimeRange({
                   size="sm"
                   variant="ghost"
                   disabled={disabled}
-                  title="Copy to other days"
+                  title="نسخ لأيام تانية"
                 >
                   <Copy className="h-4 w-4" />
                 </Button>
@@ -122,13 +122,10 @@ export default function TimeRange({
                 avoidCollisions={true}
                 collisionPadding={32}
               >
-                <h4 className="font-semibold mb-3 text-sm">Copy ranges to:</h4>
+                <h4 className="font-semibold mb-3 text-sm">نسخ إلى:</h4>
                 <div className="flex flex-col gap-2 mb-4">
                   {daysConfig.map((otherDay) => (
-                    <div
-                      key={otherDay.key}
-                      className="flex items-center space-x-2"
-                    >
+                    <div key={otherDay.key} className="flex items-center gap-2">
                       <Checkbox
                         id={`day-${otherDay.key}`}
                         checked={
@@ -164,7 +161,7 @@ export default function TimeRange({
                   disabled={selectedDays.length === 0}
                   variant="outline"
                 >
-                  Apply
+                  تطبيق
                 </Button>
               </PopoverContent>
             </Popover>

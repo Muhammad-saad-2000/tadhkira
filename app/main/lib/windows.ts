@@ -1,38 +1,26 @@
 import { app, BrowserWindow, screen } from "electron";
-import log from "electron-log";
 import path from "path";
+import { Reminder } from "../../types/texts";
 import { endPopupBreak } from "./breaks";
-import { getSettings } from "./store";
+import { nextReminder } from "./texts";
 
 let settingsWindow: BrowserWindow | null = null;
-let soundsWindow: BrowserWindow | null = null;
 let breakWindows: BrowserWindow[] = [];
+let currentReminder: Reminder | null = null;
 
-const getBrowserWindowUrl = (
-  page: "settings" | "sounds" | "break",
-  windowId?: number,
-): string => {
-  const windowParam = windowId !== undefined ? `&windowId=${windowId}` : "";
+const getBrowserWindowUrl = (page: "settings" | "break"): string => {
   if (process.env.NODE_ENV === "development") {
-    return `http://localhost:1212/?page=${page}${windowParam}`;
+    return `http://localhost:1212/?page=${page}`;
   } else {
     return `file://${path.join(
       __dirname,
       "../../../dist/renderer/index.html",
-    )}?page=${page}${windowParam}`;
+    )}?page=${page}`;
   }
 };
 
-export function getWindows(): BrowserWindow[] {
-  const windows = [];
-  if (settingsWindow !== null) {
-    windows.push(settingsWindow);
-  }
-  if (soundsWindow !== null) {
-    windows.push(soundsWindow);
-  }
-  windows.push(...breakWindows);
-  return windows;
+export function getCurrentReminder(): Reminder | null {
+  return currentReminder;
 }
 
 export function createSettingsWindow(): void {
@@ -42,7 +30,7 @@ export function createSettingsWindow(): void {
   }
 
   settingsWindow = new BrowserWindow({
-    title: "BreakTimer — Settings",
+    title: "تذكرة",
     show: false,
     width: 580,
     minWidth: 580,
@@ -84,47 +72,28 @@ export function createSettingsWindow(): void {
   });
 }
 
-export function createSoundsWindow(): void {
-  soundsWindow = new BrowserWindow({
-    show: false,
-    skipTaskbar: true,
-    webPreferences: {
-      devTools: false,
-      preload: path.join(__dirname, "../../renderer/preload.js"),
-    },
-  });
-
-  soundsWindow.loadURL(getBrowserWindowUrl("sounds"));
-}
-
 export function createBreakWindows(): void {
-  const settings = getSettings();
+  // One text for all displays.
+  currentReminder = nextReminder();
 
-  let buttonCount = 1;
-  if (settings.postponeBreakEnabled) buttonCount++;
-  if (settings.skipBreakEnabled) buttonCount++;
-
-  const notificationWidth =
-    450 + (buttonCount - 1) * 50 + (buttonCount === 3 ? 20 : 0);
-
-  const displays = screen.getAllDisplays();
-  for (let windowIndex = 0; windowIndex < displays.length; windowIndex++) {
-    const display = displays[windowIndex];
-    const notificationHeight = 80;
+  for (const display of screen.getAllDisplays()) {
     const breakWindow = new BrowserWindow({
       show: false,
-      autoHideMenuBar: true,
       frame: false,
-      x: display.bounds.x + display.bounds.width / 2 - notificationWidth / 2,
-      y: display.bounds.y + 50,
-      width: notificationWidth,
-      height: notificationHeight,
+      // The card reports its real size once the text is laid out.
+      x: display.workArea.x,
+      y: display.workArea.y,
+      width: Math.min(760, display.workArea.width),
+      height: 400,
       resizable: false,
       focusable: false,
+      acceptFirstMouse: true,
       transparent: true,
       hasShadow: false,
       webPreferences: {
         devTools: true,
+        // The window is hidden until the text is measured.
+        backgroundThrottling: false,
         preload: path.join(__dirname, "../../renderer/preload.js"),
       },
     });
@@ -132,7 +101,6 @@ export function createBreakWindows(): void {
     breakWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
     breakWindow.setAlwaysOnTop(true);
     breakWindow.setFullScreenable(false);
-    breakWindow.moveTop();
 
     if (process.platform === "darwin") {
       // setVisibleOnAllWorkspaces seems to have a bug that causes the dock to
@@ -140,46 +108,34 @@ export function createBreakWindows(): void {
       app.dock?.hide();
     }
 
-    breakWindow.loadURL(getBrowserWindowUrl("break", windowIndex));
-
-    breakWindow.on("ready-to-show", () => {
-      if (!breakWindow) {
-        throw new Error('"breakWindow" is not defined');
-      }
-
-      // Show as inactive to avoid stealing focus
-      breakWindow.showInactive();
-    });
-
+    breakWindow.loadURL(getBrowserWindowUrl("break"));
     breakWindow.on("closed", () => {
-      if (process.platform === "darwin") {
-        // Ensure that focus is returned to the previous app when break windows
-        // close.
-        app.hide();
-      }
-
-      for (const win of breakWindows) {
-        if (!win.isDestroyed()) {
-          try {
-            win.close();
-          } catch (err) {
-            log.warn(err);
-          }
-        }
-      }
-      breakWindows = [];
-      endPopupBreak();
+      breakWindows = breakWindows.filter((win) => win !== breakWindow);
+      if (breakWindows.length === 0) endPopupBreak();
     });
 
     breakWindows.push(breakWindow);
   }
 }
 
-export function closeBreakWindows(): void {
-  const firstWin = breakWindows[0];
-  if (!firstWin) return;
-  if (!firstWin.closable) return;
+/** Fits the window to its card and shows it, without taking the focus. */
+export function showBreakWindow(
+  window: BrowserWindow,
+  width: number,
+  height: number,
+): void {
+  const { workArea } = screen.getDisplayMatching(window.getBounds());
+  window.setBounds({
+    x: Math.round(workArea.x + (workArea.width - width) / 2),
+    y: workArea.y + 24,
+    width: Math.ceil(width),
+    height: Math.ceil(height),
+  });
+  window.showInactive();
+}
 
-  // The window's `.close` cleanup function will do everything else we need
-  firstWin.close();
+export function closeBreakWindows(): void {
+  for (const window of [...breakWindows]) {
+    if (!window.isDestroyed()) window.close();
+  }
 }

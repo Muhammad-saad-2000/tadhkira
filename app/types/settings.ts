@@ -1,8 +1,3 @@
-export enum NotificationType {
-  Notification = "NOTIFICATION",
-  Popup = "POPUP",
-}
-
 export interface WorkingHoursRange {
   fromMinutes: number;
   toMinutes: number;
@@ -13,30 +8,12 @@ export interface WorkingHours {
   ranges: WorkingHoursRange[];
 }
 
-export enum SoundType {
-  None = "NONE",
-  Gong = "GONG",
-  Blip = "BLIP",
-  Bloop = "BLOOP",
-  Ping = "PING",
-  Scifi = "SCIFI",
-}
-
-export enum TrayTextMode {
-  TimeToNextBreak = "TIME_TO_NEXT_BREAK",
-  TimeSinceLastBreak = "TIME_SINCE_LAST_BREAK",
-}
-
 export interface Settings {
   autoLaunch: boolean;
   breaksEnabled: boolean;
   trayTextEnabled: boolean;
-  trayTextMode: TrayTextMode;
-  notificationType: NotificationType;
   breakFrequencySeconds: number;
   breakLengthSeconds: number;
-  postponeLengthSeconds: number;
-  postponeLimit: number;
   workingHoursEnabled: boolean;
   workingHoursMonday: WorkingHours;
   workingHoursTuesday: WorkingHours;
@@ -45,39 +22,39 @@ export interface Settings {
   workingHoursFriday: WorkingHours;
   workingHoursSaturday: WorkingHours;
   workingHoursSunday: WorkingHours;
-  idleResetEnabled: boolean;
-  idleResetLengthSeconds: number;
-  idleResetNotification: boolean;
-  soundType: SoundType;
-  breakSoundVolume: number;
-  breakTitle: string;
-  breakMessage: string;
   backgroundColor: string;
   textColor: string;
-  showBackdrop: boolean;
-  backdropOpacity: number;
-  endBreakEnabled: boolean;
-  skipBreakEnabled: boolean;
-  postponeBreakEnabled: boolean;
-  immediatelyStartBreaks: boolean;
+  showSource: boolean;
 }
 
 export const defaultWorkingRange: WorkingHoursRange = {
   fromMinutes: 9 * 60, // 09:00
-  toMinutes: 18 * 60, // 18:00
+  toMinutes: 23 * 60, // 23:00
 };
 
+export interface ColorPreset {
+  name: string;
+  colors: Pick<Settings, "backgroundColor" | "textColor">;
+}
+
+export const colorPresets: ColorPreset[] = [
+  {
+    name: "كريمي",
+    colors: { backgroundColor: "#f8f1e4", textColor: "#000000" },
+  },
+  {
+    name: "أخضر",
+    colors: { backgroundColor: "#16a085", textColor: "#000000" },
+  },
+];
+
 export const defaultSettings: Settings = {
-  autoLaunch: true,
+  autoLaunch: false,
   breaksEnabled: true,
-  trayTextEnabled: true,
-  trayTextMode: TrayTextMode.TimeToNextBreak,
-  notificationType: NotificationType.Popup,
-  breakFrequencySeconds: 28 * 60,
-  breakLengthSeconds: 2 * 60,
-  postponeLengthSeconds: 3 * 60,
-  postponeLimit: 0,
-  workingHoursEnabled: true,
+  trayTextEnabled: false,
+  breakFrequencySeconds: 20 * 60,
+  breakLengthSeconds: 15,
+  workingHoursEnabled: false,
   workingHoursMonday: {
     enabled: true,
     ranges: [defaultWorkingRange],
@@ -99,28 +76,15 @@ export const defaultSettings: Settings = {
     ranges: [defaultWorkingRange],
   },
   workingHoursSaturday: {
-    enabled: false,
+    enabled: true,
     ranges: [defaultWorkingRange],
   },
   workingHoursSunday: {
-    enabled: false,
+    enabled: true,
     ranges: [defaultWorkingRange],
   },
-  idleResetEnabled: true,
-  idleResetLengthSeconds: 5 * 60,
-  idleResetNotification: false,
-  soundType: SoundType.Gong,
-  breakSoundVolume: 1,
-  breakTitle: "Time for a break.",
-  breakMessage: "Rest your eyes.\nStretch your legs.\nBreathe. Relax.",
-  backgroundColor: "#16a085",
-  textColor: "#ffffff",
-  showBackdrop: true,
-  backdropOpacity: 0.7,
-  endBreakEnabled: true,
-  skipBreakEnabled: false,
-  postponeBreakEnabled: true,
-  immediatelyStartBreaks: false,
+  ...colorPresets[0].colors,
+  showSource: true,
 };
 
 export interface DayConfig {
@@ -136,11 +100,11 @@ export interface DayConfig {
 }
 
 export const daysConfig: DayConfig[] = [
-  { key: "workingHoursMonday", label: "Monday" },
-  { key: "workingHoursTuesday", label: "Tuesday" },
-  { key: "workingHoursWednesday", label: "Wednesday" },
-  { key: "workingHoursThursday", label: "Thursday" },
-  { key: "workingHoursFriday", label: "Friday" },
-  { key: "workingHoursSaturday", label: "Saturday" },
-  { key: "workingHoursSunday", label: "Sunday" },
+  { key: "workingHoursSunday", label: "الأحد" },
+  { key: "workingHoursMonday", label: "الاثنين" },
+  { key: "workingHoursTuesday", label: "الثلاثاء" },
+  { key: "workingHoursWednesday", label: "الأربعاء" },
+  { key: "workingHoursThursday", label: "الخميس" },
+  { key: "workingHoursFriday", label: "الجمعة" },
+  { key: "workingHoursSaturday", label: "السبت" },
 ];

@@ -1,22 +1,22 @@
-import SettingsCard from "./settings-card";
 import { Settings } from "../../../types/settings";
+import SettingsCard from "./settings-card";
 
 interface StartupCardProps {
   settingsDraft: Settings;
-  onSwitchChange: (field: string, checked: boolean) => void;
+  onChange: (changes: Partial<Settings>) => void;
 }
 
 export default function StartupCard({
   settingsDraft,
-  onSwitchChange,
+  onChange,
 }: StartupCardProps) {
   return (
     <SettingsCard
-      title="Start at login"
-      helperText="Automatically start BreakTimer when you log into your computer."
+      title="افتحها مع الجهاز"
+      helperText="التذكرة تشتغل لوحدها أول ما تفتح الـ Mac."
       toggle={{
         checked: settingsDraft.autoLaunch,
-        onCheckedChange: (checked) => onSwitchChange("autoLaunch", checked),
+        onCheckedChange: (autoLaunch) => onChange({ autoLaunch }),
       }}
     />
   );

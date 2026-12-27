@@ -3,12 +3,9 @@ import log from "electron-log";
 import moment from "moment";
 import path from "path";
 import packageJson from "../../../package.json";
-import { TrayTextMode } from "../../types/settings";
 import {
-  checkIdle,
   checkInWorkingHours,
   getBreakTime,
-  getTimeSinceLastCompletedBreak,
   isHavingBreak,
   startBreakNow,
 } from "./breaks";
@@ -45,35 +42,18 @@ function getDisableTimeRemaining(): string {
   if (!disableEndTime) {
     return "";
   }
-
-  const remainingMs = disableEndTime - Date.now();
-  const remainingMinutes = Math.floor(remainingMs / 60000);
-  const remainingHours = Math.floor(remainingMinutes / 60);
-  const remainingDisplayMinutes = remainingMinutes % 60;
-
-  if (remainingMinutes < 1) {
-    return "<1m";
-  } else if (remainingHours > 0) {
-    return `${remainingHours}h ${remainingDisplayMinutes}m`;
-  } else {
-    return `${remainingMinutes}m`;
-  }
+  return formatCompactDuration((disableEndTime - Date.now()) / 1000);
 }
 
 function formatCompactDuration(seconds: number): string {
   if (seconds < 60) {
-    return "<1m";
+    return "أقل من دقيقة";
   }
-
   const totalMinutes = Math.floor(seconds / 60);
   const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
+  const minutes = String(totalMinutes % 60).padStart(2, "0");
 
-  if (hours > 0) {
-    return minutes > 0 ? `${hours}h${minutes}m` : `${hours}h`;
-  }
-
-  return `${totalMinutes}m`;
+  return hours > 0 ? `${hours}:${minutes} س` : `${totalMinutes} د`;
 }
 
 function getTrayTitle(): string | null {
@@ -84,23 +64,11 @@ function getTrayTitle(): string | null {
   if (!checkInWorkingHours()) return null;
   if (isHavingBreak()) return null;
 
-  switch (settings.trayTextMode) {
-    case TrayTextMode.TimeToNextBreak: {
-      const breakTime = getBreakTime();
+  const breakTime = getBreakTime();
+  if (breakTime === null) return null;
 
-      if (breakTime === null) return null;
-
-      const secondsLeft = Math.max(breakTime.diff(moment(), "seconds"), 0);
-      return ` ${formatCompactDuration(secondsLeft)}`;
-    }
-    case TrayTextMode.TimeSinceLastBreak: {
-      const secondsSinceLastBreak = getTimeSinceLastCompletedBreak();
-      if (secondsSinceLastBreak === null) return null;
-      return ` ${formatCompactDuration(secondsSinceLastBreak)}`;
-    }
-    default:
-      return null;
-  }
+  const secondsLeft = Math.max(breakTime.diff(moment(), "seconds"), 0);
+  return ` ${formatCompactDuration(secondsLeft)}`;
 }
 
 export function buildTray(): void {
@@ -110,8 +78,8 @@ export function buildTray(): void {
     if (process.platform === "darwin") {
       imgPath =
         process.env.NODE_ENV === "development"
-          ? "resources/tray/tray-IconTemplate.png"
-          : path.join(resourcesPath, "tray", "tray-IconTemplate.png");
+          ? "resources/tray/tray-iconTemplate.png"
+          : path.join(resourcesPath, "tray", "tray-iconTemplate.png");
     } else {
       imgPath =
         process.env.NODE_ENV === "development"
@@ -174,10 +142,21 @@ export function buildTray(): void {
 
   const createAboutWindow = (): void => {
     dialog.showMessageBox({
-      title: "About",
+      title: "عن التطبيق",
       type: "info",
-      message: `BreakTimer`,
-      detail: `Build: ${packageJson.version}\n\nWebsite:\nhttps://breaktimer.app\n\nSource Code:\nhttps://github.com/tom-james-watson/breaktimer-app\n\nDistributed under GPL-3.0-or-later license.`,
+      message: "تذكرة (Tadhkira)",
+      detail: `Version ${packageJson.version}
+
+A fork of BreakTimer by Tom Watson
+https://github.com/tom-james-watson/breaktimer-app
+
+Source code:
+${packageJson.homepage}
+
+Quran text: Tanzil Project, https://tanzil.net
+Fonts: Rakkas and IBM Plex Sans Arabic (OFL)
+
+Distributed under the GPL-3.0-or-later license, without any warranty.`,
     });
   };
 
@@ -189,21 +168,10 @@ export function buildTray(): void {
 
   const breakTime = getBreakTime();
   const inWorkingHours = checkInWorkingHours();
-  const idle = checkIdle();
   const havingBreak = isHavingBreak();
-  const minsLeft = breakTime?.diff(moment(), "minutes");
-
-  let nextBreak = "";
-
-  if (minsLeft !== undefined) {
-    if (minsLeft > 1) {
-      nextBreak = `Next break in ${minsLeft} minutes`;
-    } else if (minsLeft === 1) {
-      nextBreak = `Next break in 1 minute`;
-    } else {
-      nextBreak = `Next break in less than a minute`;
-    }
-  }
+  const nextBreak = breakTime
+    ? `التذكرة الجاية: ${formatCompactDuration(breakTime.diff(moment(), "seconds"))}`
+    : "";
 
   const disableEndTime = getDisableEndTime();
 
@@ -218,36 +186,31 @@ export function buildTray(): void {
       enabled: false,
     },
     {
-      label: `Disabled for ${getDisableTimeRemaining()}`,
+      label: `متوقفة، باقي ${getDisableTimeRemaining()}`,
       visible: disableEndTime !== null && !breaksEnabled,
       enabled: false,
     },
     {
-      label: `Outside of working hours`,
+      label: "خارج المواعيد",
       visible: !inWorkingHours,
-      enabled: false,
-    },
-    {
-      label: `Idle`,
-      visible: idle,
       enabled: false,
     },
     { type: "separator" },
     {
-      label: "Enable",
+      label: "تشغيل",
       click: setBreaksEnabled.bind(null, true),
       visible: !breaksEnabled,
     },
     {
-      label: "Disable...",
+      label: "إيقاف",
       submenu: [
-        { label: "Indefinitely", click: disableIndefinitely },
-        { label: "30 minutes", click: () => disableBreaksFor(30 * 60 * 1000) },
-        { label: "1 hour", click: () => disableBreaksFor(60 * 60 * 1000) },
-        { label: "2 hours", click: () => disableBreaksFor(2 * 60 * 60 * 1000) },
-        { label: "4 hours", click: () => disableBreaksFor(4 * 60 * 60 * 1000) },
+        { label: "لحد ما أشغّلها", click: disableIndefinitely },
+        { label: "30 دقيقة", click: () => disableBreaksFor(30 * 60 * 1000) },
+        { label: "ساعة", click: () => disableBreaksFor(60 * 60 * 1000) },
+        { label: "ساعتين", click: () => disableBreaksFor(2 * 60 * 60 * 1000) },
+        { label: "4 ساعات", click: () => disableBreaksFor(4 * 60 * 60 * 1000) },
         {
-          label: "Rest of day",
+          label: "باقي اليوم",
           click: () => {
             const now = new Date();
             const endOfDay = new Date(
@@ -265,17 +228,16 @@ export function buildTray(): void {
       visible: breaksEnabled,
     },
     {
-      label: "Start break now",
+      label: "اعرض تذكرة دلوقتي",
       visible: !havingBreak,
       click: () => {
-        log.info("Start break now selected");
         startBreakNow();
       },
     },
     { type: "separator" },
-    { label: "Settings...", click: createSettingsWindow },
-    { label: "About...", click: createAboutWindow },
-    { label: "Quit", click: quit },
+    { label: "الإعدادات", click: createSettingsWindow },
+    { label: "عن التطبيق", click: createAboutWindow },
+    { label: "خروج", click: quit },
   ]);
 
   // Call this again for Linux because we modified the context menu

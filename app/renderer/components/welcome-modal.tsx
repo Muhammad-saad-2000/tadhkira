@@ -26,15 +26,15 @@ export default function WelcomeModal({ open, onClose }: WelcomeModalProps) {
         className="max-w-[400px] w-[400px]"
         showCloseButton={false}
       >
-        <DialogHeader className="text-left">
-          <DialogTitle>BreakTimer runs in the background</DialogTitle>
+        <DialogHeader className="text-right">
+          <DialogTitle>التذكرة شغالة في الخلفية</DialogTitle>
           <DialogDescription className="text-base leading-relaxed text-balance pt-2">
-            The app can be accessed via your system tray.
+            هتلاقيها في الـ menu bar فوق، وأول تذكرة هتظهر بعد 20 دقيقة.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button onClick={handleUnderstood} className="w-full">
-            Understood, let&apos;s go!
+            تمام
           </Button>
         </DialogFooter>
       </DialogContent>
