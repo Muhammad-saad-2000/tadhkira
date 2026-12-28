@@ -1,43 +1,108 @@
-# تذكرة (Tadhkira)
+<p align="center">
+  <img src="docs/hero.png" width="100%" alt="Tadhkira: a quiet reminder of Allah, every twenty minutes. Three cards show parts of Quran 94:5, 2:286 and 13:28 in Arabic calligraphy.">
+</p>
 
-A small macOS menu bar app that shows a random reminder every few minutes: a verse of the Quran, a hadith or a dua, on a small card over the desktop. The card goes away by itself, or when you click it.
+<p align="center">
+  <a href="#get-it"><b>Get it</b></a> ·
+  <a href="#the-words"><b>The words</b></a> ·
+  <a href="#make-it-yours"><b>Make it yours</b></a> ·
+  <a href="#بالعربي"><b>بالعربي</b></a>
+</p>
 
-This is a modified version of [BreakTimer](https://github.com/tom-james-watson/breaktimer-app) by Tom Watson. All credit for the original app goes to its authors.
+<p align="center">
+  <img alt="macOS on Apple silicon" src="https://img.shields.io/badge/macOS-Apple_silicon-07332c?style=flat-square">
+  <img alt="Works offline" src="https://img.shields.io/badge/works-offline-16a085?style=flat-square">
+  <a href="LICENSE.md"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-c9a86a?style=flat-square"></a>
+</p>
 
-## What it does
+> “Unquestionably, by the remembrance of Allah hearts are assured.”<br>Quran 13:28, Saheeh International
 
-- Shows a card every 20 minutes by default. You choose the interval and how long the card stays.
-- Picks the text at random, and repeats nothing until every text was shown.
-- Cream or green card with black text, or any colours you choose.
-- Can be limited to chosen days and hours, and paused from the menu bar.
-- Never updates itself and needs no internet connection.
+Your Mac interrupts you all day. **Let one of those interruptions be worth it.**
 
-## The texts
+Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every twenty minutes it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself.
 
-All texts are in one file, [`resources/texts/texts.json`](resources/texts/texts.json). Each has three fields:
+<p align="center">
+  <img src="docs/demo.gif" width="100%" alt="Illustration: a card appears at the top of the desktop, stays for a moment and fades away, then another one comes.">
+  <br><sub>An illustration, sped up. The real cards come every 20 minutes and stay for 15 seconds.</sub>
+</p>
 
-- `text`: the text. `\n` starts a new line.
-- `source`: the surah and ayah, or the hadith book and number.
-- `type`: `quran`, `hadith` or `dua`.
+## Why you'll keep it on
 
-In the app, Settings → النصوص → "افتح ملف النصوص للتعديل" makes your own copy of this file and opens it. Changes appear on the next card, with no rebuild. If the file has a mistake, the app uses the built-in texts and says so in the same place.
+- **It never breaks your flow.** The card doesn't take the keyboard, so you can keep typing. Click it and it's gone.
+- **It stays fresh.** The pick is random, and nothing repeats until you have seen every text.
+- **It knows when to be quiet.** Choose the days and hours, or pause it from the menu bar for half an hour, or for the rest of the day.
+- **It asks nothing of you.** No account, no ads, no tracking, no updates. It works without internet.
 
-Quran text: [Tanzil Project](https://tanzil.net), Tanzil Quran Text (Simple, Version 1.1), Copyright (C) 2007-2026 Tanzil Project, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The words are verbatim; some cards show part of an ayah. Do not change them.
+## The words
 
-Hadith text: [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data) and [hadith-api](https://github.com/fawazahmed0/hadith-api).
+Thirty short texts come with the app: 20 from the Quran, 8 hadith and 2 duas, all with full tashkeel.
 
-## Build
+**Every card shows its source.** The Quran text is copied from the [Tanzil Project](https://tanzil.net), never retyped. The hadith and duas are from Sahih al-Bukhari, Sahih Muslim, or the Sunan with al-Albani's grading of sahih.
 
-Needs Node 22.13 or later, and Xcode for the icon.
+<p align="center">
+  <img src="docs/cards.png" width="100%" alt="Eight cards in different colours, with short texts from the Quran, Sahih Muslim and Sunan Abi Dawud, each with its source underneath.">
+</p>
 
-```bash
-npm ci
-npm run package
+## Make it yours
+
+Start with cream or green, or pick any colours you like. Set how often a card comes and how long it stays.
+
+<p align="center">
+  <img src="docs/settings.png" width="100%" alt="The settings in Arabic: how often the card appears, how long it stays, open at login, and the card colours with a live preview.">
+</p>
+
+**Add the words you need to hear.** In the settings, open **النصوص** and press **افتح ملف النصوص للتعديل**. Your own copy of the list opens in TextEdit:
+
+```json
+{
+  "text": "your text, with \n for a new line",
+  "source": "where it is from",
+  "type": "quran, hadith or dua"
+}
 ```
 
-The app is written to `release/mac-arm64/Tadhkira.app`. It is signed only for the Mac that built it. Only macOS on Apple silicon was tested.
+Save, and the next card already uses it. If the file has a mistake, the app goes back to the built-in texts and tells you.
 
-## Changes from BreakTimer
+## Get it
+
+You build it yourself for now; there is no ready-made download. You need a Mac with Apple silicon, [Node](https://nodejs.org) 22.13 or later, and Xcode.
+
+```bash
+git clone https://github.com/Muhammad-saad-2000/tadhkira.git
+cd tadhkira
+npm ci
+npm run package
+cp -R release/mac-arm64/Tadhkira.app /Applications/
+open /Applications/Tadhkira.app
+```
+
+Look for the book and crescent in your menu bar. If it is full, macOS may hide the icon; open Tadhkira again from Applications to reach the settings.
+
+If Tadhkira helps you remember, share it with someone. ⭐ A star helps others find it.
+
+## بالعربي
+
+<div dir="rtl">
+
+**تذكرة** تطبيق صغير للـ Mac. كل 20 دقيقة يظهر فوق الشاشة كارت فيه آية أو حديث أو دعاء بخط عربي جميل، ويختفي لوحده بعد 15 ثانية أو لما تدوس عليه.
+
+- 30 نص بالتشكيل الكامل، والمصدر مكتوب تحت كل واحد.
+- اختيار عشوائي، ومفيش نص بيتكرر قبل ما الباقي كله يظهر.
+- الألوان والمواعيد والنصوص كلها تتغير من الإعدادات.
+- من غير حساب ولا إعلانات ولا إنترنت.
+
+</div>
+
+## Credits
+
+Tadhkira is a modified version of [BreakTimer](https://github.com/tom-james-watson/breaktimer-app) by Tom Watson and its contributors, who made the solid timer underneath.
+
+- **Quran text:** [Tanzil Project](https://tanzil.net), Tanzil Quran Text (Simple, Version 1.1), Copyright (C) 2007-2026 Tanzil Project, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The words are verbatim; some cards show part of an ayah. Please do not change them.
+- **Hadith text:** [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data) and [hadith-api](https://github.com/fawazahmed0/hadith-api).
+- **Fonts:** [Rakkas](https://fonts.google.com/specimen/Rakkas) by Zeynep Akay, and IBM Plex Sans Arabic by IBM. Both under the SIL Open Font License; the licence texts are in `app/renderer/public/fonts`.
+
+<details>
+<summary><b>What changed from BreakTimer</b></summary>
 
 Changed in December 2026 by Mohammed Saad, starting from BreakTimer 2.1.0 (commit `2d67243`):
 
@@ -45,8 +110,8 @@ Changed in December 2026 by Mohammed Saad, starting from BreakTimer 2.1.0 (commi
 - Removed snooze, skip, backdrop, sounds, plain notifications, idle detection and automatic updates.
 - Arabic, right-to-left interface; new fonts, colours, name, app id and icon.
 
-## Licence
+</details>
 
-GPL-3.0-or-later, the same as BreakTimer. See [LICENSE.md](LICENSE.md). There is no warranty.
+Want to work on the code? See [DEVELOPMENT.md](DEVELOPMENT.md).
 
-Fonts, both under the SIL Open Font License (texts in `app/renderer/public/fonts`): [Rakkas](https://fonts.google.com/specimen/Rakkas) by Zeynep Akay, and IBM Plex Sans Arabic by IBM.
+**Licence:** GPL-3.0-or-later, the same as BreakTimer. See [LICENSE.md](LICENSE.md). There is no warranty.
