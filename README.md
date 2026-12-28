@@ -20,7 +20,8 @@
 Your Mac interrupts you all day. **Let one of those interruptions be worth it.**
 
 <p align="center">
-  <img src="docs/loud-day.webp" width="100%" alt="A short story: someone works at a screen full of tilted windows, unread messages and unchecked tasks, while noisy waves run around them. A card with part of Quran 13:28 appears. The waves become one calm line, the windows straighten, the tasks get done.">
+  <a href="https://github.com/Muhammad-saad-2000/tadhkira/blob/master/docs/tadhkira-story.mp4"><img src="docs/loud-day.webp" width="100%" alt="A short story: someone works at a screen full of tilted windows, unread messages and unchecked tasks, while noisy waves run around them. A card with part of Quran 13:28 appears. The waves become one calm line, the windows straighten, the tasks get done."></a>
+  <br><a href="https://github.com/Muhammad-saad-2000/tadhkira/blob/master/docs/tadhkira-story.mp4"><b>▶︎ Watch it with sound</b></a> <sub>(23 seconds. The recitation belongs to the film; the app itself is silent.)</sub>
 </p>
 
 Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every now and then it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself. How often is up to you.
@@ -125,6 +126,7 @@ Tadhkira is a modified version of [BreakTimer](https://github.com/tom-james-wats
 
 - **Quran text:** [Tanzil Project](https://tanzil.net), Tanzil Quran Text (Simple, Version 1.1), Copyright (C) 2007-2026 Tanzil Project, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The words are verbatim; some cards show part of an ayah. Please do not change them.
 - **Hadith text:** [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data) and [hadith-api](https://github.com/fawazahmed0/hadith-api).
+- **Recitation in the video:** Quran 13:28 by Muhammad Siddiq al-Minshawi, from [MP3Quran](https://mp3quran.net).
 - **Fonts:** [Rakkas](https://fonts.google.com/specimen/Rakkas) by Zeynep Akay, and IBM Plex Sans Arabic by IBM. Both under the SIL Open Font License; the licence texts are in `app/renderer/public/fonts`.
 
 <details>
