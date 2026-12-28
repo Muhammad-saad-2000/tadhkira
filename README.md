@@ -3,7 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="#get-it"><b>Get it</b></a> ·
+  <a href="https://github.com/Muhammad-saad-2000/tadhkira/releases/latest/download/Tadhkira.dmg"><img src="docs/download.png" width="400" alt="Download for Mac. Free, for macOS 12 or later."></a>
+</p>
+
+<p align="center">
+  <a href="#get-it"><b>How to install</b></a> ·
   <a href="#the-words"><b>The words</b></a> ·
   <a href="#make-it-yours"><b>Make it yours</b></a> ·
   <a href="#بالعربي"><b>بالعربي</b></a>
@@ -25,10 +29,6 @@ Your Mac interrupts you all day. **Let one of those interruptions be worth it.**
 </p>
 
 Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every now and then it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself. How often is up to you.
-
-<p align="center">
-  <a href="https://github.com/Muhammad-saad-2000/tadhkira/releases/latest/download/Tadhkira.dmg"><b>⬇︎ Download for Mac</b></a>
-</p>
 
 ## See it work
 
@@ -82,6 +82,10 @@ Save, and the next card already uses it. If the file has a mistake, the app goes
 
 ## Get it
 
+<p align="center">
+  <a href="https://github.com/Muhammad-saad-2000/tadhkira/releases/latest/download/Tadhkira.dmg"><img src="docs/download.png" width="320" alt="Download for Mac. Free, for macOS 12 or later."></a>
+</p>
+
 1. **[Download Tadhkira.dmg](https://github.com/Muhammad-saad-2000/tadhkira/releases/latest/download/Tadhkira.dmg)**, open it, and drag Tadhkira to Applications.
 2. Open it. The first time, macOS says it can't check the app, because it isn't registered with Apple. If you trust it, go to **System Settings → Privacy & Security**, scroll down and press **Open Anyway**. Apple explains it [here](https://support.apple.com/en-us/102445).
 3. Look for the book and crescent in your menu bar. If the bar is full, macOS may hide the icon; open Tadhkira again from Applications to reach the settings.
@@ -117,6 +121,8 @@ If Tadhkira helps you remember, share it with someone. ⭐ A star helps others f
 - 5 ألوان جاهزة، وتقدر تعمل ألوانك وتحفظها.
 - المواعيد والنصوص كلها تتغير من الإعدادات.
 - من غير حساب ولا إعلانات ولا إنترنت.
+
+**[حمّل تذكرة للـ Mac](https://github.com/Muhammad-saad-2000/tadhkira/releases/latest/download/Tadhkira.dmg)**
 
 </div>
 
