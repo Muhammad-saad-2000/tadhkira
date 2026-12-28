@@ -20,7 +20,7 @@
 Your Mac interrupts you all day. **Let one of those interruptions be worth it.**
 
 <p align="center">
-  <img src="docs/story.webp" width="100%" alt="A short story: someone works at a screen full of tilted windows, unread messages and unchecked tasks, while noisy waves run around them. A card with part of Quran 13:28 appears. The waves become one calm line, the windows straighten, the tasks get done.">
+  <img src="docs/loud-day.webp" width="100%" alt="A short story: someone works at a screen full of tilted windows, unread messages and unchecked tasks, while noisy waves run around them. A card with part of Quran 13:28 appears. The waves become one calm line, the windows straighten, the tasks get done.">
 </p>
 
 Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every now and then it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself. How often is up to you.
