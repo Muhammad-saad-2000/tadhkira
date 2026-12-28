@@ -20,8 +20,8 @@
 Your Mac interrupts you all day. **Let one of those interruptions be worth it.**
 
 <p align="center">
-  <a href="https://github.com/Muhammad-saad-2000/tadhkira/blob/master/docs/tadhkira-story.mp4"><img src="docs/loud-day.webp" width="100%" alt="A short story: someone works at a screen full of tilted windows, unread messages and unchecked tasks, while noisy waves run around them. A card with part of Quran 13:28 appears. The waves become one calm line, the windows straighten, the tasks get done."></a>
-  <br><a href="https://github.com/Muhammad-saad-2000/tadhkira/blob/master/docs/tadhkira-story.mp4"><b>▶︎ Watch it with sound</b></a> <sub>(23 seconds. The recitation belongs to the film; the app itself is silent.)</sub>
+  <img src="docs/loud-day.webp" width="100%" alt="A short story: someone works at a screen full of tilted windows, unread messages and unchecked tasks, while noisy waves run around them. A card with part of Quran 13:28 appears. The waves become one calm line, the windows straighten, the tasks get done.">
+  <br><a href="https://github.com/Muhammad-saad-2000/tadhkira/raw/master/docs/tadhkira-story.mp4"><b>Get the video with sound</b></a> <sub>(mp4, 23 seconds, 5 MB. The recitation belongs to the film; the app itself is silent.)</sub>
 </p>
 
 Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every now and then it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself. How often is up to you.
