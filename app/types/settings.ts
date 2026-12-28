@@ -25,6 +25,8 @@ export interface Settings {
   backgroundColor: string;
   textColor: string;
   showSource: boolean;
+  /** Colours the user saved, shown next to the presets. */
+  customThemes: CardColors[];
 }
 
 export const defaultWorkingRange: WorkingHoursRange = {
@@ -32,9 +34,14 @@ export const defaultWorkingRange: WorkingHoursRange = {
   toMinutes: 23 * 60, // 23:00
 };
 
+export interface CardColors {
+  backgroundColor: string;
+  textColor: string;
+}
+
 export interface ColorPreset {
   name: string;
-  colors: Pick<Settings, "backgroundColor" | "textColor">;
+  colors: CardColors;
 }
 
 export const colorPresets: ColorPreset[] = [
@@ -45,6 +52,18 @@ export const colorPresets: ColorPreset[] = [
   {
     name: "أخضر",
     colors: { backgroundColor: "#16a085", textColor: "#000000" },
+  },
+  {
+    name: "كحلي",
+    colors: { backgroundColor: "#14213d", textColor: "#f3d9a4" },
+  },
+  {
+    name: "رملي",
+    colors: { backgroundColor: "#e3c9a0", textColor: "#3a2412" },
+  },
+  {
+    name: "وردي",
+    colors: { backgroundColor: "#f3d6d2", textColor: "#4a1626" },
   },
 ];
 
@@ -85,6 +104,7 @@ export const defaultSettings: Settings = {
   },
   ...colorPresets[0].colors,
   showSource: true,
+  customThemes: [],
 };
 
 export interface DayConfig {

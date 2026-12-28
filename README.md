@@ -21,10 +21,16 @@ Your Mac interrupts you all day. **Let one of those interruptions be worth it.**
 
 Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every twenty minutes it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself.
 
+## See it work
+
 <p align="center">
-  <img src="docs/demo.gif" width="100%" alt="Illustration: a card appears at the top of the desktop, stays for a moment and fades away, then another one comes.">
-  <br><sub>An illustration, sped up. The real cards come every 20 minutes and stay for 15 seconds.</sub>
+  <img src="docs/how-it-works.gif" width="100%" alt="A card appears at the top of the desktop while someone types, and a click closes it. In the settings, themes are tried one by one, new colours are chosen and saved, and the next card uses them.">
+  <br><sub>The cards and settings are captured from the app; the desktop around them is drawn, and time is sped up.</sub>
 </p>
+
+1. **It appears.** Every 20 minutes a card slides in at the top of your screen.
+2. **You read it.** It stays for 15 seconds. Click it to close it sooner.
+3. **You go on.** The app waits quietly in the menu bar until the next one.
 
 ## Why you'll keep it on
 
@@ -40,15 +46,17 @@ Thirty short texts come with the app: 20 from the Quran, 8 hadith and 2 duas, al
 **Every card shows its source.** The Quran text is copied from the [Tanzil Project](https://tanzil.net), never retyped. The hadith and duas are from Sahih al-Bukhari, Sahih Muslim, or the Sunan with al-Albani's grading of sahih.
 
 <p align="center">
-  <img src="docs/cards.png" width="100%" alt="Eight cards in different colours, with short texts from the Quran, Sahih Muslim and Sunan Abi Dawud, each with its source underneath.">
+  <img src="docs/cards.png" width="100%" alt="Eight cards in the five built-in themes, with short texts from the Quran, Sahih Muslim and Sunan Abi Dawud, each with its source underneath.">
 </p>
 
 ## Make it yours
 
-Start with cream or green, or pick any colours you like. Set how often a card comes and how long it stays.
+**Five themes are ready:** cream, green, navy and gold, sand, and rose. Or choose your own two colours and save them as a theme; you can keep as many as you like.
+
+You also set how often a card comes and how long it stays.
 
 <p align="center">
-  <img src="docs/settings.png" width="100%" alt="The settings in Arabic: how often the card appears, how long it stays, open at login, and the card colours with a live preview.">
+  <img src="docs/settings.png" width="100%" alt="The settings in Arabic: how often the card appears, how long it stays, open at login, and the card themes with a live preview and one saved theme.">
 </p>
 
 **Add the words you need to hear.** In the settings, open **النصوص** and press **افتح ملف النصوص للتعديل**. Your own copy of the list opens in TextEdit:
@@ -88,7 +96,8 @@ If Tadhkira helps you remember, share it with someone. ⭐ A star helps others f
 
 - 30 نص بالتشكيل الكامل، والمصدر مكتوب تحت كل واحد.
 - اختيار عشوائي، ومفيش نص بيتكرر قبل ما الباقي كله يظهر.
-- الألوان والمواعيد والنصوص كلها تتغير من الإعدادات.
+- 5 ألوان جاهزة، وتقدر تعمل ألوانك وتحفظها.
+- المواعيد والنصوص كلها تتغير من الإعدادات.
 - من غير حساب ولا إعلانات ولا إنترنت.
 
 </div>

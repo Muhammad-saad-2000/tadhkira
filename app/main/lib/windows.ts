@@ -34,7 +34,7 @@ export function createSettingsWindow(): void {
     show: false,
     width: 580,
     minWidth: 580,
-    height: 625 + (process.platform === "win32" ? 40 : 0),
+    height: 760 + (process.platform === "win32" ? 40 : 0),
     minHeight: 625 + (process.platform === "win32" ? 40 : 0),
     autoHideMenuBar: true,
     icon:

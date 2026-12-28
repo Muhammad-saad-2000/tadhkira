@@ -50,6 +50,18 @@ export default function SettingsEl() {
     setSettingsDraft({ ...settingsDraft, ...changes });
   };
 
+  /** Themes are kept at once, without waiting for the save button. */
+  const saveNow = async (
+    changes: Partial<Settings>,
+    message: string,
+  ): Promise<void> => {
+    const saved = { ...settings, ...changes };
+    await ipcRenderer.invokeSetSettings(saved);
+    setSettings(saved);
+    setSettingsDraft({ ...settingsDraft, ...changes });
+    toast(message);
+  };
+
   const handleSave = async () => {
     await ipcRenderer.invokeSetSettings(settingsDraft);
     toast("اتحفظت");
@@ -83,6 +95,7 @@ export default function SettingsEl() {
             <LookCard
               settingsDraft={settingsDraft}
               onChange={handleChange}
+              saveNow={saveNow}
               sample={texts.texts[0]}
             />
           </TabsContent>
