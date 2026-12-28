@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/hero.png" width="100%" alt="Tadhkira: a quiet reminder of Allah, every twenty minutes. Three cards show parts of Quran 94:5, 2:286 and 13:28 in Arabic calligraphy.">
+  <img src="docs/hero.png" width="100%" alt="Tadhkira: a quiet reminder of Allah, in the middle of a loud day. Three cards show parts of Quran 94:5, 2:286 and 13:28 in Arabic calligraphy.">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="macOS on Apple silicon" src="https://img.shields.io/badge/macOS-Apple_silicon-07332c?style=flat-square">
+  <img alt="macOS 12 or later" src="https://img.shields.io/badge/macOS-12_or_later-07332c?style=flat-square">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-16a085?style=flat-square">
   <a href="LICENSE.md"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-c9a86a?style=flat-square"></a>
 </p>
@@ -19,7 +19,15 @@
 
 Your Mac interrupts you all day. **Let one of those interruptions be worth it.**
 
-Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every twenty minutes it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself.
+<p align="center">
+  <img src="docs/story.webp" width="100%" alt="A short story: someone works at a screen full of tilted windows, unread messages and unchecked tasks, while noisy waves run around them. A card with part of Quran 13:28 appears. The waves become one calm line, the windows straighten, the tasks get done.">
+</p>
+
+Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every now and then it brings one ayah, hadith or dua to the top of your screen in bold Arabic calligraphy. You read it, you breathe, and it leaves by itself. How often is up to you.
+
+<p align="center">
+  <a href="https://github.com/Muhammad-saad-2000/tadhkira/releases/latest/download/Tadhkira.dmg"><b>⬇︎ Download for Mac</b></a>
+</p>
 
 ## See it work
 
@@ -28,8 +36,8 @@ Tadhkira (تذكرة, "a reminder") lives in your menu bar. Every twenty minutes
   <br><sub>The cards and settings are captured from the app; the desktop around them is drawn, and time is sped up.</sub>
 </p>
 
-1. **It appears.** Every 20 minutes a card slides in at the top of your screen.
-2. **You read it.** It stays for 15 seconds. Click it to close it sooner.
+1. **It appears.** A card slides in at the top of your screen, as often as you choose.
+2. **You read it.** It stays for a few seconds. Click it to close it sooner.
 3. **You go on.** The app waits quietly in the menu bar until the next one.
 
 ## Why you'll keep it on
@@ -53,7 +61,7 @@ Thirty short texts come with the app: 20 from the Quran, 8 hadith and 2 duas, al
 
 **Five themes are ready:** cream, green, navy and gold, sand, and rose. Or choose your own two colours and save them as a theme; you can keep as many as you like.
 
-You also set how often a card comes and how long it stays.
+**You set the pace.** Every ten minutes, every hour, only on workdays: choose how often a card comes, how long it stays, and on which days and hours.
 
 <p align="center">
   <img src="docs/settings.png" width="100%" alt="The settings in Arabic: how often the card appears, how long it stays, open at login, and the card themes with a live preview and one saved theme.">
@@ -73,7 +81,16 @@ Save, and the next card already uses it. If the file has a mistake, the app goes
 
 ## Get it
 
-You build it yourself for now; there is no ready-made download. You need a Mac with Apple silicon, [Node](https://nodejs.org) 22.13 or later, and Xcode.
+1. **[Download Tadhkira.dmg](https://github.com/Muhammad-saad-2000/tadhkira/releases/latest/download/Tadhkira.dmg)**, open it, and drag Tadhkira to Applications.
+2. Open it. The first time, macOS says it can't check the app, because it isn't registered with Apple. If you trust it, go to **System Settings → Privacy & Security**, scroll down and press **Open Anyway**. Apple explains it [here](https://support.apple.com/en-us/102445).
+3. Look for the book and crescent in your menu bar. If the bar is full, macOS may hide the icon; open Tadhkira again from Applications to reach the settings.
+
+It needs macOS 12 or later, on Apple silicon or Intel (the Intel side has not been tested yet). New versions don't install themselves; come back here for them.
+
+<details>
+<summary><b>Or build it yourself</b></summary>
+
+You need a Mac with Apple silicon, [Node](https://nodejs.org) 22.13 or later, and Xcode.
 
 ```bash
 git clone https://github.com/Muhammad-saad-2000/tadhkira.git
@@ -84,7 +101,7 @@ cp -R release/mac-arm64/Tadhkira.app /Applications/
 open /Applications/Tadhkira.app
 ```
 
-Look for the book and crescent in your menu bar. If it is full, macOS may hide the icon; open Tadhkira again from Applications to reach the settings.
+</details>
 
 If Tadhkira helps you remember, share it with someone. ⭐ A star helps others find it.
 
@@ -92,7 +109,7 @@ If Tadhkira helps you remember, share it with someone. ⭐ A star helps others f
 
 <div dir="rtl">
 
-**تذكرة** تطبيق صغير للـ Mac. كل 20 دقيقة يظهر فوق الشاشة كارت فيه آية أو حديث أو دعاء بخط عربي جميل، ويختفي لوحده بعد 15 ثانية أو لما تدوس عليه.
+**تذكرة** تطبيق صغير للـ Mac. وسط زحمة يومك يظهر فوق الشاشة كارت فيه آية أو حديث أو دعاء بخط عربي جميل، ويختفي لوحده أو لما تدوس عليه. إنت اللي بتحدد يظهر كل قد إيه.
 
 - 30 نص بالتشكيل الكامل، والمصدر مكتوب تحت كل واحد.
 - اختيار عشوائي، ومفيش نص بيتكرر قبل ما الباقي كله يظهر.

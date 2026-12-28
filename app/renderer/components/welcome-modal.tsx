@@ -29,7 +29,8 @@ export default function WelcomeModal({ open, onClose }: WelcomeModalProps) {
         <DialogHeader className="text-right">
           <DialogTitle>التذكرة شغالة في الخلفية</DialogTitle>
           <DialogDescription className="text-base leading-relaxed text-balance pt-2">
-            هتلاقيها في الـ menu bar فوق، وأول تذكرة هتظهر بعد 20 دقيقة.
+            هتلاقيها في الـ menu bar فوق، وكل شوية هتظهرلك تذكرة. إنت اللي بتحدد
+            كل قد إيه.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

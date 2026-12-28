@@ -1,6 +1,6 @@
 {
   "name": "tadhkira",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "productName": "Tadhkira",
   "description": "Shows a random Quran verse, hadith or dua every few minutes. A fork of BreakTimer.",
   "scripts": {
